@@ -7,13 +7,18 @@ const initialState = {
     error:''
 }
 
-const BASE_URL = 'https://mern-ng9l-gktngxoxa-tamilcodingwizard.vercel.app'
+const BASE_URL = 'http://localhost:5000/api/tasks'
 
 //GET
 export const getTasksFromServer = createAsyncThunk(
     "tasks/getTasksFromServer",
     async (_,{rejectWithValue}) => {
-        const response = await fetch(BASE_URL)
+        const token = localStorage.getItem("token");
+        const response = await fetch(BASE_URL, {
+            headers: {
+                "Authorization": `Bearer ${token}`
+            }
+        })
         if (response.ok) {
             const jsonResponse = await response.json()
             return jsonResponse
@@ -27,11 +32,13 @@ export const getTasksFromServer = createAsyncThunk(
 export const addTaskToServer = createAsyncThunk(
     "tasks/addTaskToServer",
     async (task,{rejectWithValue}) => {
+        const token = localStorage.getItem("token");
         const options = {
             method:'POST',
             body: JSON.stringify(task),
             headers: {
-                "Content-type":"application/json; charset=UTF-8"
+                "Content-type":"application/json; charset=UTF-8",
+                "Authorization": `Bearer ${token}`
             }
         }
         const response = await fetch(BASE_URL,options)
@@ -48,14 +55,16 @@ export const addTaskToServer = createAsyncThunk(
 export const updateTaskInServer = createAsyncThunk(
     "tasks/updateTaskInServer",
     async (task,{rejectWithValue}) => {
+        const token = localStorage.getItem("token");
         const options = {
             method:'PATCH',
             body: JSON.stringify(task),
             headers: {
-                "Content-type":"application/json; charset=UTF-8"
+                "Content-type":"application/json; charset=UTF-8",
+                "Authorization": `Bearer ${token}`
             }
         }
-        const response = await fetch(BASE_URL + '/' + task._id,options)
+        const response = await fetch(BASE_URL + '/' + task._id,options) 
         if (response.ok) {
             const jsonResponse = await response.json()
             return jsonResponse
@@ -69,8 +78,12 @@ export const updateTaskInServer = createAsyncThunk(
 export const deleteTaskFromServer = createAsyncThunk(
     "tasks/deleteTaskFromServer",
     async (task,{rejectWithValue}) => {
+        const token = localStorage.getItem("token");
         const options = {
             method:'DELETE',
+            headers: {
+                "Authorization": `Bearer ${token}`
+            }
         }
         const response = await fetch(BASE_URL + '/' + task._id,options)
         if (response.ok) {

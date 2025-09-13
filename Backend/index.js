@@ -3,6 +3,7 @@ require("dotenv").config();
 const mongoose = require("mongoose");
 const app = express();
 const taskRoutes = require("./routes/taskRoute");
+const authRoutes = require("./routes/authRoute");
 const cors = require('cors')
 
 //Middleware
@@ -31,3 +32,4 @@ mongoose
   .catch((error) => console.log(error));
 
 app.use("/api/tasks", taskRoutes);
+app.use("/api/auth", authRoutes);
